@@ -1,0 +1,6 @@
+data/
+*.pth
+*.pt
+node_modules/
+__pycache__/
+.env
