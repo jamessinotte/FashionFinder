@@ -110,20 +110,6 @@ def main():
 
     processor = AutoProcessor.from_pretrained("openai/clip-vit-base-patch32")
 
-    print("\nEvaluating pretrained CLIP on val split...")
-    pretrained = CLIPEmbedder()
-    pretrained.model.eval()
-
-   # pretrained_score = recall_at_k(
-        # pretrained,
-        # processor,
-       #  eval_item_to_images,
-       #  k=1,
-       #  max_items=500
-   #  )
-
-    ### print(f"Pretrained Recall@5: {pretrained_score:.4f}")
-
     print("\nEvaluating fine-tuned CLIP on val split...")
     finetuned = CLIPEmbedder()
 
@@ -140,7 +126,8 @@ def main():
         processor,
         eval_item_to_images,
         k=1,
-        max_items=500   )
+        max_items=500,
+    )
 
     print(f"Fine-tuned Recall@5: {finetuned_score:.4f}")
 

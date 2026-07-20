@@ -5,21 +5,24 @@ import numpy as np
 from PIL import Image
 from model import CLIPEmbedder
 
+# Where the /images route is served from. Point this at your public host in prod.
+IMAGE_BASE_URL = os.environ.get("IMAGE_BASE_URL", "http://127.0.0.1:8000")
+MODEL_PATH = os.environ.get("MODEL_PATH", "best_clip_finetuned.pth")
+EMBEDDINGS_PATH = os.environ.get("EMBEDDINGS_PATH", "data/all_embeddings.pt")
+PATHS_PATH = os.environ.get("PATHS_PATH", "data/all_paths.pt")
+
 
 class FashionSearchBackend:
     def __init__(self):
         self.embedder = CLIPEmbedder()
 
-        state_dict = torch.load(
-            "best_clip_finetuned.pth",
-            map_location=self.embedder.device
-        )
+        state_dict = torch.load(MODEL_PATH, map_location=self.embedder.device)
 
         self.embedder.model.load_state_dict(state_dict)
         self.embedder.model.eval()
 
-        self.gallery_embeddings = torch.load("data/all_embeddings.pt")
-        self.gallery_paths = torch.load("data/all_paths.pt")
+        self.gallery_embeddings = torch.load(EMBEDDINGS_PATH)
+        self.gallery_paths = torch.load(PATHS_PATH)
 
         embeddings = self.gallery_embeddings.cpu().numpy().astype("float32")
         faiss.normalize_L2(embeddings)
@@ -45,7 +48,11 @@ class FashionSearchBackend:
         for score, idx in zip(scores[0], indices[0]):
             path = self.gallery_paths[idx]
 
-            result_image = Image.open(path).convert("RGB")
+            try:
+                result_image = Image.open(path).convert("RGB")
+            except (FileNotFoundError, OSError):
+                continue
+
             result_color = self.average_color(result_image)
 
             color_score = self.color_similarity(query_color, result_color)
@@ -83,7 +90,7 @@ class FashionSearchBackend:
         else:
             relative_path = os.path.basename(normalized)
 
-        return f"http://127.0.0.1:8000/images/{relative_path}"
+        return f"{IMAGE_BASE_URL}/images/{relative_path}"
 
     def average_color(self, image):
         image = image.convert("RGB").resize((64, 64))

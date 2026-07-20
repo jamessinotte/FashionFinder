@@ -1,4 +1,3 @@
-import model
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -63,7 +62,7 @@ def main():
 
         torch.save(
             model.model.state_dict(),
-            f"clip_finetuned_epoch_{epoch + 1}l+11.pth"
+            f"clip_finetuned_epoch_{epoch + 1}.pth"
         )
         if avg_loss < best_loss:
             best_loss = avg_loss
@@ -72,8 +71,6 @@ def main():
                 "best_clip_finetuned.pth"
             )
             print(f"Saved new best model with loss {best_loss:.4f}")
-
-        
 
     print("Training complete.")
 

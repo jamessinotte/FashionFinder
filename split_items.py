@@ -28,7 +28,6 @@ for dirpath, _, filenames in os.walk(ROOT):
 item_ids = list(item_to_images.keys())
 random.shuffle(item_ids)
 
-# Optional: start with 3000 train items instead of all
 max_train_items = 3000
 
 n = len(item_ids)

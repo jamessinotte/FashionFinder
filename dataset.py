@@ -21,7 +21,6 @@ class FashionTripletDataset(Dataset):
         self.item_ids = list(self.item_to_images.keys())
         self.hard_negatives = hard_negatives
 
-      
         self.category_to_items = defaultdict(list)
 
         for item_id in self.item_ids:
@@ -37,7 +36,6 @@ class FashionTripletDataset(Dataset):
 
         anchor_path, positive_path = random.sample(anchor_group, 2)
 
-      
         negative_item_id = None
         if self.hard_negatives and anchor_item_id in self.hard_negatives:
             negative_item_id = random.choice(self.hard_negatives[anchor_item_id])

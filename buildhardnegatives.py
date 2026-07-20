@@ -31,7 +31,6 @@ def build_hard_negatives(model, item_to_images, processor, device, top_k=10):
     for i, item_id in enumerate(item_ids):
         scores = similarities[i]
 
-        # most similar items first
         nearest_indices = torch.argsort(scores, descending=True)
 
         negatives = []

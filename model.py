@@ -1,7 +1,6 @@
 import torch
-from PIL import Image
 from transformers import CLIPModel, AutoProcessor
-from dataset import FashionTripletDataset
+
 
 class CLIPEmbedder:
     def __init__(self, device=None):

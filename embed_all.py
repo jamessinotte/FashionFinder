@@ -27,12 +27,8 @@ def main():
     )
     all_embeddings = []
     all_paths = []
-    state_dict = torch.load("best_clip_finetuned.pth", map_location=embedder.device)
-    state_dict = torch.load(
-    "best_clip_finetuned.pth",
-    map_location=embedder.device
-)
 
+    state_dict = torch.load("best_clip_finetuned.pth", map_location=embedder.device)
     embedder.model.load_state_dict(state_dict)
     embedder.model.eval()
 
