@@ -94,12 +94,15 @@ Background or lighting differences
 Tech Stack
 PyTorch
 Hugging Face Transformers
-FAISS (vector search)
-FastAPI (backend)
-React (frontend)
-Run Locally
+CLIP
+Metric Learning
+Triplet Loss
+FAISS
+CUDA
 Backend
-uvicorn main:app --reload
+FastAPI
+REST APIs
+Uvicorn
 Frontend
 cd frontend
 npm run dev
