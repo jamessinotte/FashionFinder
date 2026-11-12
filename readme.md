@@ -1,8 +1,10 @@
 # FashionFinder
 
-Image-to-image clothing retrieval system using a fine-tuned CLIP model.
+A visual clothing search app built with fine-tuned CLIP, FAISS, FastAPI, and React. Upload a clothing image to retrieve similar items from a gallery of roughly 38,000 images.
 
-Users upload a clothing image, and the system returns visually similar items from a dataset of ~38k images in real time.
+The repository includes model fine-tuning, hard-negative mining, retrieval evaluation, gallery indexing, and the web interface.
+
+**Explore:** [Demo](#demo) · [Results](#results) · [Run locally](#getting-started) · [Search implementation](backend_search.py)
 
 ---
 
